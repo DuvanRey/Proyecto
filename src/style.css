@@ -1,0 +1,130 @@
+/* Estilos completos con paleta cálida profesional */
+:root {
+  --color-fondo: #fff5e6;
+  --color-primario: #d19000;     /* Dorado */
+  --color-secundario: #5a3b1d;   /* Marrón oscuro */
+  --color-acento: #25D366;       /* Verde WhatsApp */
+  --color-texto: #3b2e2a;        /* Marrón medio */
+  --color-blanco: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--color-primario);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar .logo {
+  height: 50px;
+  width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-secundario);
+}
+
+/* Hero */
+.hero {
+  background: url('/mnt/data/A_screenshot_of_the_homepage_of_"mueblesRey,"_a_Sp.png') center/cover no-repeat;
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.cta-button:hover {
+  background-color: #b67c00;
+}
+
+/* Secciones */
+.section {
+  padding: 80px 20px;
+  background-color: var(--color-fondo);
+}
+
+/* Títulos */
+.section h2 {
+  color: var(--color-secundario);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Botón WhatsApp */
+.whatsapp-button {
+  background-color: var(--color-acento);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Mapa */
+iframe {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 16px;
+  border: 0;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-secundario);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
