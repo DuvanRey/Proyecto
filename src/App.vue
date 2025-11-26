@@ -1,20 +1,22 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import sofaImg from '@/assets/Sofa.png'
-import mesaImg from '@/assets/Mesa.png'
-import sillaImg from '@/assets/Silla.png'
-import camaImg from '@/assets/Cama.png'
-import armarioImg from '@/assets/Armario.png'
-import escritorioImg from '@/assets/Escritorio.png'
-import lamparaImg from '@/assets/Lampara.png'
-import estanteImg from '@/assets/Estante.png'
-import tabureteImg from '@/assets/Taburete.png'
-import comodaImg from '@/assets/Comoda.png'
-import logoImg from '@/assets/Rey.png'
+import { ref, onMounted } from 'vue'
 
-const carouselImages = [sofaImg, mesaImg, sillaImg, camaImg, armarioImg]
+// IMPORTACIONES CON NOMBRES Y EXTENSIONES REALES
+import vela1Img from './assets/Vela1.png.jpeg'
+import vela2Img from './assets/Velaentregada1.png.jpeg'
+import vela3Img from './assets/Vela3.png.jpeg'
+import vela4Img from './assets/Vela4.png.jpeg'
+import vela5Img from './assets/Vela5.png.jpeg'
+import vela6Img from './assets/Vela6.png.jpeg'
+import vela7Img from './assets/Vela7.png.jpeg'
+import vela8Img from './assets/Vela8.png.jpeg'
+import logoImg from './assets/Logo.png.jpeg'
+
+const carouselImages = [vela1Img, vela2Img, vela3Img]
 const currentIndex = ref(0)
 const isFullscreen = ref(false)
+const activeTab = ref('Velas')
+const categories = ['Velas']
 
 onMounted(() => {
   setInterval(() => {
@@ -32,139 +34,103 @@ const toggleFullscreen = () => {
   }
 }
 
-
-const activeTab = ref('Todos')
-
 const products = ref([
-  { name: 'Sofa', price: 2000000, img: sofaImg, category: 'Sala' },
-  { name: 'Mesa de Comedor', price: 1200000, img: mesaImg, category: 'Sala' },
-  { name: 'Silla', price: 400000, img: sillaImg, category: 'Sala' },
-  { name: 'Cama', price: 1600000, img: camaImg, category: 'Dormitorio' },
-  { name: 'Armario', price: 2400000, img: armarioImg, category: 'Dormitorio' },
-  { name: 'Escritorio', price: 800000, img: escritorioImg, category: 'Oficina' },
-  { name: 'Lámpara', price: 200000, img: lamparaImg, category: 'Sala' },
-  { name: 'Estante', price: 600000, img: estanteImg, category: 'Sala' },
-  { name: 'Taburete', price: 320000, img: tabureteImg, category: 'Sala' },
-  { name: 'Cómoda', price: 1400000, img: comodaImg, category: 'Dormitorio' }
+  { name: 'Vela Aromática Corazones', price: 20000, img: vela1Img, category: 'Velas' },
+  { name: 'Vela Decorativa Estrellas', price: 25000, img: vela2Img, category: 'Velas' },
+  { name: 'Vela Natural Flores', price: 30000, img: vela3Img, category: 'Velas' },
+  { name: 'Vela Aromática Lavanda', price: 22000, img: vela4Img, category: 'Velas' },
+  { name: 'Vela Decorativa Luna', price: 27000, img: vela5Img, category: 'Velas' },
+  { name: 'Vela Natural Bosque', price: 32000, img: vela6Img, category: 'Velas' },
+  { name: 'Vela Aromática Vainilla', price: 24000, img: vela7Img, category: 'Velas' },
+  { name: 'Vela Decorativa Sol', price: 28000, img: vela8Img, category: 'Velas' },
 ])
-
-const tabs = [
-  { name: 'Todos', category: null },
-  { name: 'Sala', category: 'Sala' },
-  { name: 'Dormitorio', category: 'Dormitorio' },
-  { name: 'Oficina', category: 'Oficina' }
-]
-
-const filteredProducts = computed(() => {
-  if (activeTab.value === 'Todos') {
-    return products.value
-  }
-  return products.value.filter(product => product.category === activeTab.value)
-})
-
-const setActiveTab = (tab) => {
-  activeTab.value = tab
-}
 </script>
 
 <template>
   <div id="app">
-    <!-- Navigation -->
+    <!-- NAVBAR -->
     <nav class="navbar">
       <div class="nav-container">
-        <img :src="logoImg" alt="mueblesRey" class="logo">
+        <div class="logo-container">
+          <img :src="logoImg" alt="Brilla Bonito" class="logo">
+          <p class="company-name">Brilla Bonito</p>
+        </div>
         <ul class="nav-links">
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#quienes-somos">Quienes Somos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-          <li><a href="#direccion">Dirección</a></li>
+          <li><a href="#quienes-somos">Quiénes Somos</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
           <li><a href="#productos">Productos</a></li>
         </ul>
       </div>
     </nav>
 
-    <!-- Sections -->
+    <!-- INICIO -->
     <section id="inicio" class="section hero">
       <div class="container">
-        <h2>Bienvenidos a mueblesRey</h2>
-        <p>Descubre la calidad y el diseño en nuestros muebles para tu hogar.</p>
+        <h2>Bienvenidos a Brilla Bonito</h2>
+        <p class="golden-text">Descubre la magia de nuestras velas artesanales y aromáticas. También en color dorado.</p>
         <button class="cta-button">Explorar Colección</button>
       </div>
     </section>
 
-   <section id="quienes-somos" class="section">
-  <div class="container">
-    <h2>¿Quiénes Somos?</h2>
-    <p>
-      En <strong>mueblesRey</strong> transformamos espacios con diseño, calidad y funcionalidad. Somos una empresa apasionada por crear muebles que no solo embellecen tu hogar, sino que también cuentan historias, brindan confort y reflejan tu estilo de vida.
-    </p>
-    <p>
-      Con más de una década de experiencia, combinamos la artesanía tradicional con las tendencias modernas para ofrecerte productos duraderos, elegantes y 100% funcionales. Nuestro compromiso es contigo, y trabajamos cada día para superar tus expectativas.
-    </p>
-
-    <div class="carousel" style="text-align: center; margin: 30px 0;">
-      <img :src="carouselImages[currentIndex]" alt="Producto destacado"
-           class="carousel-img" />
-    </div>
-
-    <!-- Misión y Visión -->
-    <div class="mision-vision" style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px;">
-      <div style="flex: 1; min-width: 250px;">
-        <h3>Misión</h3>
-        <p>
-          Ofrecer muebles funcionales, estéticos y duraderos que mejoren la calidad de vida de nuestros clientes, combinando diseño, confort y excelencia en el servicio.
-        </p>
-      </div>
-      <div style="flex: 1; min-width: 250px;">
-        <h3>Visión</h3>
-        <p>
-          Ser reconocidos como una de las marcas líderes en mobiliario del hogar en España, por nuestro compromiso con la calidad, la innovación y la cercanía con nuestros clientes.
-        </p>
-      </div>
-    </div>
-
-    <!-- Valores -->
-    <div class="valores" style="margin-top: 40px;">
-      <h3>Valores</h3>
-      <ul style="list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
-        <li style="background: #fff; border-left: 4px solid #d19000; padding: 10px 15px; border-radius: 8px;">Calidad</li>
-        <li style="background: #fff; border-left: 4px solid #d19000; padding: 10px 15px; border-radius: 8px;">Compromiso</li>
-        <li style="background: #fff; border-left: 4px solid #d19000; padding: 10px 15px; border-radius: 8px;">Diseño</li>
-        <li style="background: #fff; border-left: 4px solid #d19000; padding: 10px 15px; border-radius: 8px;">Innovación</li>
-        <li style="background: #fff; border-left: 4px solid #d19000; padding: 10px 15px; border-radius: 8px;">Cercanía</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-    <section id="contacto" class="section">
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos" class="section">
       <div class="container">
-        <h2>Contacto</h2>
-        <p>¿Tienes preguntas? Contáctanos para más información.</p>
-        <a href="https://wa.me/573001234567?text=Hola,%20me%20gustaría%20más%20información%20sobre%20sus%20muebles" target="_blank" class="whatsapp-button">
-          <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
-        </a>
+        <h2>¿Quiénes Somos?</h2>
+        <p>
+          En <strong>Brilla Bonito</strong> creamos experiencias sensoriales a través de velas artesanales hechas con amor.
+          Fusionamos diseño, fragancia y calidad para transformar cualquier espacio en un refugio cálido y armonioso.
+        </p>
+        <p>
+          Nuestro compromiso es brindar productos únicos, sostenibles y con un toque de elegancia que encienden momentos inolvidables en la vida de nuestros clientes.
+        </p>
+
+        <!-- CARRUSEL DE IMÁGENES -->
+        <div class="carousel" style="text-align: center; margin: 30px 0;">
+          <img :src="carouselImages[currentIndex]" alt="Vela destacada" class="carousel-img" />
+        </div>
+
+
+        <!-- VALORES -->
+        <div class="valores" style="margin-top: 40px;">
+          <h3>Valores</h3>
+          <ul style="list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+            <li style="background: #d19000; color: white; border-left: 4px solid #fff; padding: 10px 15px; border-radius: 8px;">Artesanía</li>
+            <li style="background: #d19000; color: white; border-left: 4px solid #fff; padding: 10px 15px; border-radius: 8px;">Pasión</li>
+            <li style="background: #d19000; color: white; border-left: 4px solid #fff; padding: 10px 15px; border-radius: 8px;">Sostenibilidad</li>
+            <li style="background: #d19000; color: white; border-left: 4px solid #fff; padding: 10px 15px; border-radius: 8px;">Innovación</li>
+            <li style="background: #d19000; color: white; border-left: 4px solid #fff; padding: 10px 15px; border-radius: 8px;">Bienestar</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="direccion" class="section">
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="section">
       <div class="container">
-        <h2>Dirección</h2>
+        <h2>Ubicación</h2>
         <p>Visítanos en: Cra 15 #22-02, Girón</p>
-        <iframe src="https://maps.google.com/maps?q=Cra%2015%20%2322-02%2C%20Gir%C3%B3n%2C%20Santander%2C%20Colombia&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <iframe
+          src="https://maps.google.com/maps?q=Cra%2015%20%2322-02%2C%20Gir%C3%B3n%2C%20Santander%2C%20Colombia&output=embed"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
       </div>
     </section>
 
+    <!-- PRODUCTOS -->
     <section id="productos" class="section">
       <div class="container">
-        <h2>Productos</h2>
+        <h2>Nuestros Productos</h2>
         <div class="tabs">
-          <button v-for="tab in tabs" :key="tab.name" @click="setActiveTab(tab.name)" :class="{ active: activeTab === tab.name }">{{ tab.name }}</button>
+          <button v-for="cat in categories" :key="cat" :class="{ active: activeTab === cat }" @click="activeTab = cat">{{ cat }}</button>
         </div>
         <transition name="fade" mode="out-in">
-          <div class="products-grid" :key="activeTab">
-            <div class="product-card" v-for="product in filteredProducts" :key="product.name">
+          <div class="products-grid">
+            <div class="product-card" v-for="product in products.filter(p => p.category === activeTab)" :key="product.name">
               <img :src="product.img" :alt="product.name">
               <h3>{{ product.name }}</h3>
               <p>${{ product.price.toLocaleString('es-CO') }}</p>
@@ -174,115 +140,119 @@ const setActiveTab = (tab) => {
       </div>
     </section>
   </div>
+
+  <a href="https://wa.me/573001234567?text=Hola,%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20velas" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
 </template>
 
 <style scoped>
+.golden-text {
+  color: #FFD700;
+}
+.hero h2 {
+  color: #5a3b1d;
+}
+.logo {
+  height: 60px;
+}
+.navbar {
+  background-color: #fff4e6;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.company-name {
+  margin: 5px 0 0 0;
+  font-size: 12px;
+  color: #5a3b1d;
+  font-weight: bold;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
 .section {
   padding: 60px 20px;
-  background-color: #f9f9f9;
 }
-
-.fullscreen-btn {
-  background-color: var(--color-primario);
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: background 0.3s;
+.container {
+  max-width: 960px;
+  margin: auto;
 }
-
-.fullscreen-btn:hover {
-  background-color: #b67c00;
-}
-
 .carousel-img {
-  width: 90vw;
-  max-width: 1000px;
-  height: auto;
-  max-height: 70vh;
-  object-fit: contain;
+  width: 500px;
+  height: 400px;
+  object-fit: cover;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
-
-.logo {
-  height: 120px;
-  width: auto;
-}
-
-#quienes-somos .container {
-  text-align: center;
-}
-
-#quienes-somos .mision-vision h3,
-#quienes-somos .mision-vision p {
-  text-align: center;
-}
-
-#quienes-somos .valores h3 {
-  text-align: center;
-}
-
-.tabs {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin: 30px 0;
-  flex-wrap: wrap;
-}
-
-.tabs button {
-  background-color: transparent;
-  border: 2px solid #007B83;
-  color: #007B83;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.tabs button.active,
-.tabs button:hover {
-  background-color: #007B83;
-  color: white;
-}
-
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 20px;
-}
-
 .product-card {
-  background-color: white;
-  padding: 20px;
+  background-color: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  padding: 20px;
   text-align: center;
-  transition: transform 0.3s;
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
 }
 
 .product-card img {
-  width: 100%;
-  height: auto;
-  max-height: 300px;
-  object-fit: contain;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
   border-radius: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.cta-button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #d19000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.whatsapp-button {
+  background-color: #25D366;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  display: inline-block;
+  text-decoration: none;
 }
 
-/* Animación para el cambio de pestañas */
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.5s;
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.3s;
 }
-.fade-enter, .fade-leave-to {
-  opacity: 0;
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
 }
 </style>

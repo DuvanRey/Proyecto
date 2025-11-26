@@ -1,10 +1,10 @@
-/* Estilos completos con paleta cálida profesional */
+/* Estilos modernos con paleta azul */
 :root {
-  --color-fondo: #fff5e6;
-  --color-primario: #d19000;     /* Dorado */
-  --color-secundario: #5a3b1d;   /* Marrón oscuro */
-  --color-acento: #25D366;       /* Verde WhatsApp */
-  --color-texto: #3b2e2a;        /* Marrón medio */
+  --color-fondo: #e0f7fa;
+  --color-primario: #007bff;     /* Azul moderno */
+  --color-secundario: #0056b3;   /* Azul oscuro */
+  --color-acento: #17a2b8;       /* Teal */
+  --color-texto: #212529;        /* Gris oscuro */
   --color-blanco: #ffffff;
 }
 
@@ -44,7 +44,7 @@ body {
 }
 
 .nav-links a {
-  color: var(--color-blanco);
+  color: var(--color-primario);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
