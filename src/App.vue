@@ -15,8 +15,8 @@ import logoImg from './assets/Logo.png.jpeg'
 const carouselImages = [vela1Img, vela2Img, vela3Img]
 const currentIndex = ref(0)
 const isFullscreen = ref(false)
-const activeTab = ref('Velas')
-const categories = ['Velas']
+const activeTab = ref('Inicio')
+const categories = ['Inicio', 'Quiénes Somos', 'Ubicación', 'Productos']
 
 onMounted(() => {
   setInterval(() => {
@@ -64,8 +64,13 @@ const products = ref([
       </div>
     </nav>
 
+    <!-- TABS -->
+    <div class="tabs">
+      <button v-for="cat in categories" :key="cat" :class="{ active: activeTab === cat }" @click="activeTab = cat">{{ cat }}</button>
+    </div>
+
     <!-- INICIO -->
-    <section id="inicio" class="section hero">
+    <section v-if="activeTab === 'Inicio'" id="inicio" class="section hero">
       <div class="container">
         <h2>Bienvenidos a Brilla Bonito</h2>
         <p class="golden-text">Descubre la magia de nuestras velas artesanales y aromáticas. También en color dorado.</p>
@@ -74,7 +79,7 @@ const products = ref([
     </section>
 
     <!-- QUIÉNES SOMOS -->
-    <section id="quienes-somos" class="section">
+    <section v-if="activeTab === 'Quiénes Somos'" id="quienes-somos" class="section">
       <div class="container">
         <h2>¿Quiénes Somos?</h2>
         <p>
@@ -106,7 +111,7 @@ const products = ref([
     </section>
 
     <!-- UBICACIÓN -->
-    <section id="ubicacion" class="section">
+    <section v-if="activeTab === 'Ubicación'" id="ubicacion" class="section">
       <div class="container">
         <h2>Ubicación</h2>
         <p>Visítanos en: Cra 15 #22-02, Girón</p>
@@ -122,21 +127,16 @@ const products = ref([
     </section>
 
     <!-- PRODUCTOS -->
-    <section id="productos" class="section">
+    <section v-if="activeTab === 'Productos'" id="productos" class="section">
       <div class="container">
         <h2>Nuestros Productos</h2>
-        <div class="tabs">
-          <button v-for="cat in categories" :key="cat" :class="{ active: activeTab === cat }" @click="activeTab = cat">{{ cat }}</button>
-        </div>
-        <transition name="fade" mode="out-in">
-          <div class="products-grid">
-            <div class="product-card" v-for="product in products.filter(p => p.category === activeTab)" :key="product.name">
-              <img :src="product.img" :alt="product.name">
-              <h3>{{ product.name }}</h3>
-              <p>${{ product.price.toLocaleString('es-CO') }}</p>
-            </div>
+        <div class="products-grid">
+          <div class="product-card" v-for="product in products" :key="product.name">
+            <img :src="product.img" :alt="product.name">
+            <h3>{{ product.name }}</h3>
+            <p>${{ product.price.toLocaleString('es-CO') }}</p>
           </div>
-        </transition>
+        </div>
       </div>
     </section>
   </div>
@@ -147,6 +147,35 @@ const products = ref([
 </template>
 
 <style scoped>
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  background-color: #fff4e6;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 5px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.tabs button.active {
+  background-color: #d19000;
+  color: white;
+}
+
+.tabs button:hover {
+  background-color: #f0c674;
+}
+
 .golden-text {
   color: #FFD700;
 }
@@ -254,5 +283,78 @@ const products = ref([
 
 .whatsapp-float:hover {
   transform: scale(1.1);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .logo {
+    height: 50px;
+  }
+
+  .company-name {
+    font-size: 10px;
+  }
+
+  .section {
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .carousel-img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .product-card img {
+    width: 150px;
+    height: 150px;
+  }
+
+  iframe {
+    height: 300px;
+  }
+
+  .valores ul {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .carousel-img {
+    max-width: 300px;
+  }
+
+  iframe {
+    height: 250px;
+  }
 }
 </style>
